@@ -1,0 +1,1216 @@
+;======================================================================
+; States that are executed when in self's state file (use statedef -3)
+;======================================================================
+[Statedef -3]
+
+;[state -3]
+;type=varset
+;trigger1=Alive = 0
+;var(20)=0
+
+;[state -3]
+;type=ChangeState
+;trigger1=life=0
+;trigger1=prevstateno=5150
+;trigger1=stateno!=5150
+;value = 5150 
+
+[State 8000, 2]
+type = Explod
+trigger1 = Var(15) = 5
+trigger1 = Movehit = 1
+trigger1 = numExplod(9019) != 1
+anim = 9019
+Id = 9019
+Pos = 10,70
+postype = left
+ontop = 1
+removeongethit = 1
+bindtime = -1
+removetime = 30
+
+[State 8000, 2]
+type = Attackmulset
+trigger1 = Var(15) = 5
+value = 1.5
+
+[State 8000, 2]
+type = Attackmulset
+trigger1 = Var(15) != 5
+value = 1
+
+[State 8000, 2]
+type = Varrandom
+trigger1 = AnimTime = 0
+trigger2 = Animelem = 1
+trigger2 = stateno = 123456
+trigger3 = Animelem = 1
+trigger3 = stateno = 123457
+v = 15
+range = 25
+
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 230
+trigger1 = (GameTime%4) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 240
+trigger1 = (GameTime%3) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 250
+trigger1 = (GameTime%3) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 3000
+trigger1 = (GameTime%2) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 1034
+trigger1 = (GameTime%2) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 340
+trigger1 = (GameTime%4) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 410
+trigger1 = (GameTime%4) = 0
+trigger1 = Movehit = 1
+trigger1 = roundstate = 2
+time = 1
+movetime = 0
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 6661
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = stateno = 4020
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = null;Pause 
+trigger1 = stateno = 6661
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+[State -3,1] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = Movehit = 1
+trigger1 = stateno = 901
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+
+[State -3,2] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = Movehit = 1
+trigger1 = stateno = 2500
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+[State -3,3] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = Movehit = 1
+trigger1 = stateno = 2500
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+[State -3,4] ;Slowdown by Necromancer
+type = Pause 
+trigger1 = Movehit = 1
+trigger1 = stateno = 4050
+trigger1 = (GameTime%2) = 0
+trigger1 = roundstate = 2
+time = 2
+movetime = 1
+ignorehitpause = 1
+
+[State -3,Display.de.Tela]
+type = DisplayToClipboard
+trigger1 = 1
+text = "alive%d,   P2DistX %f, P2DistY %f, Critico:%d"
+params = alive,P2BodyDist X,P2BodyDist Y,Var(15)
+
+
+;------------------------------------------- ARTIFICIAL INTELLIGENCE (INTELIGENCIA ARTIFICIAL) ----------------------;
+;Notes (Notas):
+;1030 = combinacion multiples golpes
+;2500 = anti aereo nivel 2
+;6660 = especial impacto F20
+;4000 = rayo nivel 2
+;4010 = rayo nivel 1
+
+;900 = caida aerea fuerte
+;902 = caida aerea media
+;903 = caida aerea floja
+;1010 = rayo fuerte
+;1011 = rayo medio
+;1012 = rayo flojo
+;1000 = sanctus fuerte
+;1002 = sanctus medio
+;1004 = sanctus flojo
+;3000 = sanctus especial
+
+;800 = cogida normal
+
+;340 = tajo fuerte agachado
+;240 = tajo medio pie
+;230 = tajo fuerte pie
+;250 = tajo atras-medio pie
+;400 = tajo aereo medio
+;410 = tajo aereo fuerte
+;310 = derribo
+;
+;
+;
+;
+;
+;
+;
+;
+;
+
+; ==========================
+; AI counter Anti-Aereo
+; ==========================
+[State -1,1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+trigger1 = P2stateno = 5120 ;Player is not crouching
+trigger1 = ctrl = 1
+trigger1 = P2BodyDist X <= 100
+trigger2 = P2stateno = 5120 ;Player is not crouching
+trigger2 = ctrl = 1
+trigger2 = P2BodyDist X <= 100
+value = 105
+
+[State -1, remate aereo]
+type = ChangeState
+value = 1051
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = P2BodyDist X <= 150
+trigger1 = P2BodyDist X >= 75
+trigger1 = random <= 90 ;triggers at 80% probability
+trigger1 = statetype = S
+trigger1 = ctrl = 1
+
+
+; Cogida
+; ==========================
+[State -1,2]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = p2bodydist X < 5
+triggerall = P2Movetype != A
+triggerall = p2movetype != H
+triggerall = stateno != 100
+triggerall = ctrl = 1
+triggerall = random <= 250 ;triggers at 80% probability
+trigger1 = p2statetype = S
+trigger1 = statetype = S
+trigger2 = p2statetype = C
+trigger2 = statetype = S
+value = 800
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,3]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype = A
+trigger1 = stateno = 410
+trigger1 = MoveHit
+trigger1 = random <= 10 ;triggers at 80% probability
+value = 900
+
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,4]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 90 ;triggers at 80% probability
+
+trigger6 = stateno = 220
+trigger6 = MoveHit
+trigger6 = random <= 90 ;triggers at 80% probability
+
+trigger7 = stateno = 320
+trigger7 = MoveHit
+trigger7 = random <= 90 ;triggers at 80% probability
+
+
+trigger5 = stateno = 260
+trigger5 = MoveGuarded
+
+
+value = 1010
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,5]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+trigger6 = stateno = 320
+trigger6 = MoveHit
+trigger6 = random <= 90 ;triggers at 80% probability
+
+
+value = 1000
+
+
+ ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,7]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype = A
+triggerall = ctrl = 1
+trigger1 = P2BodyDist X <= 100
+trigger1 = random <= 750
+value = 410
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,8]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+trigger1 = P2statetype = S
+triggerall = Statetype = S
+triggerall = ctrl = 1
+triggerall = P2Movetype != A
+
+trigger1 = P2statetype = C
+trigger1 = P2BodyDist X <= 70
+trigger1 = P2BodyDist X >= 5
+trigger1 = random <= 900 ;triggers at 80% probability
+
+trigger2 = P2statetype = S
+trigger2 = P2BodyDist X <= 80
+trigger2 = P2BodyDist X >= 50
+trigger2 = random <= 150 ;triggers at 80% probability
+
+value = 250
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,9]
+type = ChangeState
+triggerall = Power >= 4000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+value = 6660
+
+[State -1,9]
+type = ChangeState
+triggerall = Power = 5000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+triggerall = P2BodyDist X <= 70
+triggerall = P2BodyDist X >= 0
+
+
+trigger1 = stateno = 230
+trigger1 = MoveHit
+
+trigger2 = stateno = 240
+trigger2 = MoveHit
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+
+
+value = 4050
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,especial nivel 2]
+type = ChangeState
+triggerall = Power >= 2000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+trigger6 = stateno = 320
+trigger6 = MoveHit
+trigger6 = random <= 90 ;triggers at 80% probability
+
+
+
+value = 2500
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,especial nivel 2]
+type = ChangeState
+triggerall = Power >= 2000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+
+
+value = 4000
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1, especial nivel 2]
+type = ChangeState
+triggerall = Power >= 2000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+
+value = 4010
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,especial nivel 1]
+type = ChangeState
+triggerall = Power >= 1000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 90 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 90 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 90 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+trigger6 = stateno = 320
+trigger6 = MoveHit
+trigger6 = random <= 90 ;triggers at 80% probability
+
+
+value = 3000
+
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1,caida aerea]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype = A
+triggerall = P2statetype = S
+trigger1 = stateno = 420
+trigger1 = MoveHit
+trigger1 = random <= 50 
+value = 902
+
+[State -1,caida aerea]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype = A
+trigger1 = P2BodyDist Y <= -150
+trigger1 = P2BodyDist Y >= -120
+trigger1 = P2BodyDist X <= 140
+trigger1 = P2BodyDist X >= 25
+trigger1 = stateno = 420
+trigger1 = MoveHit
+trigger1 = random <= 80
+value = 900
+
+[State -1,caida aerea]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype = A
+trigger1 = ctrl = 1
+trigger1 = P2BodyDist Y >= 100
+trigger1 = P2BodyDist X >= 130
+trigger1 = random <= 500
+trigger1 = stateno != 102
+value = 102
+
+; ==========================
+; AI combinacion multiples golpes
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = Power >= 2000
+triggerall = var(20) = 1&& Alive = 1 
+triggerall = Statetype != A
+triggerall = P2statetype = S
+triggerall = Statetype = S 
+trigger1 = stateno = 230
+trigger1 = MoveHit
+trigger1 = random <= 50 ;triggers at 80% probability
+
+trigger2 = stateno = 260
+trigger2 = MoveHit
+trigger2 = random <= 50 ;triggers at 80% probability
+
+trigger3 = stateno = 340
+trigger3 = MoveHit
+trigger3 = random <= 70 ;triggers at 80% probability
+
+trigger4 = stateno = 240
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 300 ;triggers at 80% probability
+
+trigger6 = stateno = 350
+trigger6 = MoveHit
+trigger6 = random <= 300 ;triggers at 80% probability
+
+trigger7 = stateno = 320
+trigger7 = MoveHit
+trigger7 = random <= 90 ;triggers at 80% probability
+
+
+
+value = 1030
+
+; ==========================
+; AI Especial Anti-Aereo
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = Power >= 2000
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+triggerall = Statetype = S ;Player is currently standing
+
+trigger1 = ctrl = 1
+trigger1 = P2BodyDist Y <= -150
+trigger1 = P2BodyDist Y >= -120
+trigger1 = P2BodyDist X <= 140
+trigger1 = P2BodyDist X >= 25
+
+
+trigger2 = stateno = 250
+trigger2 = MoveHit
+trigger2 = random <= 50 ;triggers at 80% probability
+
+trigger3 = stateno = 260
+trigger3 = MoveHit
+trigger3 = random <= 50 ;triggers at 80% probability
+
+trigger4 = stateno = 340
+trigger4 = MoveHit
+trigger4 = random <= 70 ;triggers at 80% probability
+
+trigger5 = stateno = 220
+trigger5 = MoveHit
+trigger5 = random <= 90 ;triggers at 80% probability
+
+trigger6 = stateno = 320
+trigger6 = MoveHit
+trigger6 = random <= 90 ;triggers at 80% probability
+
+
+value = 2500 
+
+; ==========================
+; AI counter Anti-Aereo
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+triggerall = P2statetype = A ;Player is not crouching
+triggerall = Statetype = S ;Player is currently standing
+triggerall = P2Movetype = A ;Opponent is attacking
+trigger1 = random <= 100
+trigger1 = ctrl = 1
+trigger1 = P2BodyDist X <= 70
+trigger1 = P2BodyDist Y <= 40
+value = 1252
+
+; ==========================
+; AI counter Anti-Aereo
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+triggerall = P2statetype = C ;Player is not crouching
+triggerall = P2Movetype = A ;Opponent is attacking
+trigger1 = random <= 100
+trigger1 = ctrl = 1
+trigger1 = P2BodyDist X <= 70
+value = 1254
+
+
+; ==========================
+; AI counter Anti-Aereo
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+triggerall = P2statetype = S ;Player is not crouching
+triggerall = Statetype = S ;Player is currently standing
+triggerall = P2Movetype = A ;Opponent is attacking
+trigger1 = ctrl = 1
+trigger1 = P2BodyDist X <= 70
+trigger1 = random <= 100
+value = 1250
+
+
+; ==========================
+; AI Standing Guard
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+triggerall = P2statetype != C ;Player is not crouching
+triggerall = Statetype = S ;Player is currently standing
+triggerall = P2Movetype = A ;Opponent is attacking
+triggerall = Pos Y != [-1,-999]
+triggerall = ctrl = 1
+trigger1 = random <= 100
+value = 130 
+
+; =============================
+; AI Stand to Crouch Guard Transition
+; =============================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1
+triggerall = StateType != A
+triggerall = P2statetype = C
+triggerall = P2Movetype = A
+triggerall = Pos Y != [-1,-999]
+trigger1 = stateno = 150
+trigger1 = 1
+value = 152
+
+; =============================
+; AI Crouching Guard
+; =============================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1
+triggerall = StateType != A
+triggerall = P2statetype = C
+triggerall = P2Movetype = A
+triggerall = Pos Y != [-1,-999]
+triggerall = ctrl = 1
+trigger1 = random <= 100
+value = 131
+
+; =============================
+; AI Crouch to Stand Guard Transition
+; =============================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1
+triggerall = Statetype != A
+triggerall = P2statetype != C
+triggerall = P2Movetype = A
+trigger1 = 1
+trigger1 = stateno = 152
+value = 150
+
+; =============================
+; AI Aerial Guard
+; =============================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1
+triggerall = Statetype = A
+triggerall = P2Movetype = A
+triggerall = ctrl = 1
+trigger1 = random <= 100
+value = 132
+
+; ==========================
+; AI Especial Anti-Aereo
+; ==========================
+[State -1]
+type = ChangeState
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = Statetype != A ;Player is not in the air
+triggerall = Statetype = S ;Player is currently standing
+triggerall = P2statetype != A
+triggerall = ctrl = 1
+trigger1 = stateno != 100
+trigger1 = P2BodyDist X >= 50
+trigger1 = random <= 60
+value = 106
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[State -1, back_light punch]
+type = ChangeState
+value = 200
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype = S
+trigger1 = P2BodyDist X <= 20
+trigger1 = random <= 600
+trigger1 = statetype = S
+trigger1 = ctrl
+
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+
+[State -1, light Fwd_punch]
+type = ChangeState
+value = 210
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = P2BodyDist X <= 40
+trigger1 = random <= 80
+trigger1 = statetype = S
+trigger1 = ctrl
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+
+[State -1, light Fwd_punch]
+type = ChangeState
+value = 250
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = P2BodyDist X <= 40
+trigger1 = random <= 80
+trigger1 = statetype = S
+trigger1 = ctrl
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+
+
+[State -1, light Fwd_punch]
+type = ChangeState
+value = 220
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+
+trigger1 = P2BodyDist X <= 90
+trigger1 = P2BodyDist X >= 45
+trigger1 = random <= 400
+trigger1 = statetype = S
+trigger1 = ctrl = 1
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+
+
+
+[State -1, light punch]
+type = ChangeState
+value = 240
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+
+trigger1 = statetype = S
+trigger1 = P2BodyDist X <= 140
+trigger1 = P2BodyDist X >= 100
+trigger1 = random <= 75
+trigger1 = ctrl = 1
+
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+[State -1, light punch]
+type = ChangeState
+value = 230
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+
+trigger1 = P2BodyDist X <= 100
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 60
+trigger1 = statetype = S
+trigger1 = ctrl = 1
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+
+[State -1, light punch]
+type = ChangeState
+value = 260
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = P2BodyDist X <= 140
+trigger1 = P2BodyDist X >= 100
+trigger1 = random <= 60
+trigger1 = statetype = S
+trigger1 = ctrl = 1
+
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+[State -1, light punch]
+type = ChangeState
+value = 270
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = statetype = S
+trigger1 = ctrl
+trigger1 = P2BodyDist X <= 20
+trigger1 = random <= 90
+
+trigger2 = random <= 80
+trigger2 = p2stateno = 5050
+trigger2 = P2BodyDist Y > -40
+trigger2 = P2BodyDist X <= 40
+trigger2 = statetype = S
+trigger2 = ctrl
+
+[State -1, light punch]
+type = ChangeState
+value = 280
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+triggerall = ctrl = 1
+
+trigger1 = random <= 80
+trigger1 = p2stateno = 5050
+trigger1 = P2BodyDist Y > -40
+trigger1 = P2BodyDist X <= 40
+trigger1 = statetype = S
+trigger1 = ctrl = 1
+
+trigger2 = statetype = S
+trigger2 = P2BodyDist X <= 40
+trigger2 = random <= 60
+trigger2 = statetype = S
+trigger2 = ctrl = 1
+
+
+
+[State -1, light punch]
+type = ChangeState
+value = 300
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = statetype != A
+trigger1 = ctrl
+trigger1 = P2BodyDist X <= 40
+trigger1 = random <= 80
+trigger2 = P2BodyDist X <= 40
+trigger2 = random <= 60
+trigger2 = statetype = S
+trigger2 = ctrl = 1
+
+trigger3 = Stateno = 200
+trigger3 = Animtime  = 0
+trigger3 = random <= 600
+
+
+[State -1, light punch]
+type = ChangeState
+value = 320
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = P2BodyDist X <= 40
+trigger1 = random <= 60
+trigger1 = statetype != A
+trigger1 = ctrl = 1
+
+
+
+
+[State -1, light punch]
+type = ChangeState
+value = 310
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+trigger1 = statetype != A
+
+trigger1 = P2BodyDist X <= 65
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 60
+trigger1 = statetype != A
+trigger1 = ctrl = 1
+
+
+
+[State -1, light punch]
+type = ChangeState
+value = 330
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype = S ;Player is not crouching
+trigger1 = statetype != A
+trigger1 = P2BodyDist X <= 80
+trigger1 = random <= 250
+trigger1 = ctrl = 1
+
+
+[State -1, light punch]
+type = ChangeState
+value = 340
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+triggerall = ctrl = 1
+trigger1 = statetype != A
+trigger1 = P2BodyDist X <= 60
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 250
+
+
+[State -1, light punch]
+type = ChangeState
+value = 350
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype != A
+triggerall = statetype != A
+triggerall = ctrl = 1
+
+trigger1 = P2BodyDist X <= 60
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 250
+
+
+
+[State -1, medium slash air]
+type = ChangeState
+value = 400
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype = C
+triggerall = ctrl = 1
+trigger1 = statetype = A
+
+trigger1 = P2BodyDist X <= 60
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 250
+
+
+[State -1, light punch]
+type = ChangeState
+value = 410
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = P2statetype = C
+triggerall = ctrl = 1
+trigger1 = statetype = A
+
+trigger1 = P2BodyDist X <= 60
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 250
+
+
+
+[State -1, light punch]
+type = ChangeState
+value = 420
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = ctrl = 1
+trigger1 = statetype = A
+
+trigger1 = P2BodyDist X <= 60
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 250
+
+
+[State -1, light punch]
+type = ChangeState
+value = 440
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+trigger1 = statetype = A
+trigger1 = ctrl
+
+trigger1 = random <= 250
+
+trigger1 = P2BodyDist X <= 70
+trigger1 = P2BodyDist X >= 10
+
+trigger1 = P2BodyDist Y <= 100
+trigger1 = P2BodyDist Y >= 25
+
+[State -1, light punch]
+type = ChangeState
+value = 450
+triggerall = var(20) = 1&& Alive = 1 ;AI trigger used
+triggerall = ctrl = 1
+trigger1 = statetype = A
+trigger1 = P2BodyDist X <= 60
+trigger1 = P2BodyDist X >= 30
+trigger1 = random <= 250
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
